@@ -7,9 +7,8 @@ const firebaseConfig = {
   messagingSenderId: "126807925015",
   appId: "1:126807925015:web:09e1dfb015fa7f8b749752"
 };
-
-firebaseConfig.initializeApp(firebaseConfig)
-const notebook = firebaseConfig.databaseURL().ref("gifts");
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("gifts");
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");
@@ -44,7 +43,7 @@ function showGift(gift) {
         readGift.src = gift.picture;
         readMessage.textContent = gift.message;
         readName.textContent = "form " + gift.name;
-        readBox.showModa();
+        readBox.showModal();
     });
 
     tree.appendChild(image);
