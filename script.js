@@ -27,6 +27,16 @@ const readMessage = document.getElementById("readMessage");
 const readName = document.getElementById("readName");
 const closeButton = document.getElementById("closeButton");
 
+const notes = document.getElementById("notes");
+const noteButton = document.getElementById("noteButton");
+const noteBox = document.getElementById("noteBox");
+const noteForm = document.getElementById("noteForm");
+const noteName = document.getElementById("noteName");
+const noteMessage = document.getElementById("noteMessage");
+const noteCancel = document.getElementById("noteCancel");
+
+const noteBook = firebase.database().ref("notes");
+
 let tapX = 0;
 let tapY = 0;
 let giftCount = 0;
@@ -107,3 +117,41 @@ formCancel.addEventListener("click", function () {
 closeButton.addEventListener("click", function () {
     readBox.close();
 })
+
+function showNote(note) {
+    const card = document.createElement("div");
+    const name = document.createElement("strong");
+    const message = document.createElement("p");
+
+    card.className = "sticky-note";
+    name.textContent = note.name;
+    message.textContent = note.message;
+
+    card.appendChild(name);
+    card.appendChild(message);
+    notes.appendChild(card);
+}
+
+noteBook.on("child_added", function(snapshot) {
+    showNote(snapshot.val());
+});
+
+noteButton.addEventListener("click", function() {
+    noteBox.showModal();
+});
+
+noteForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    noteBook.push({
+        name: noteName.value.trim(),
+        message: noteMessage.value.trim()
+    });
+
+    noteForm.reset();
+    noteBox.close();
+});
+
+noteCancel.addEventListener("click", function() {
+    noteBox.close();
+});

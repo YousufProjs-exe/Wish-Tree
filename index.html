@@ -13,6 +13,27 @@
         <div id="tree">
             <img id="treeImage" src="tree.png" alt="The tree">
         </div>
+
+        <section id="wishWall">
+            <h2>little notes for ME :></h2>
+            <div id="notes"></div>
+             <button id="noteButton">leave a note!</button>
+        </section>
+
+        <dialog id="noteBox">
+            <form id="noteForm">
+                <h2>Write something!</h2>
+
+                <label for="noteName">Your name:</label>
+                <input id="noteName" type="text" maxlength="30" required>
+                    
+                <label for="noteMessage">Your note:</label>
+                <textarea id="noteMessage" maxlength="150" rows="4" required></textarea>
+                    
+                <button type="submit">pin it!</button>
+                <button type="button" id="noteCancel" class="outline">cancel</button>
+            </form>
+        </dialog>
  
         <button id="hangButton">leave me a gift!</button>
         <button id="cancelButton" class="outline" hidden>cancel</button>
