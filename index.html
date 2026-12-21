@@ -1,20 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wish Tree</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <H1>Send me something !</H1>
-    <p id="count">0 messages!</p>
-    
-    <p id="hint" hidden>tap the tree where you want your gift!</p>
-    <div id="tree">    
-        <img src="tree.png" alt="tree bruh" id="treeImg">
-    </div>
-    <button id="hangButton">leave me a gift!</button>
-    <button id="cancelButton" class="outline" hidden>cancel :[</button>
-</body>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Wish Tree</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>Send me something !!!</h1>
+        <p id="count">0 messages :></p>
+ 
+        <div id="tree">
+            <img id="treeImage" src="tree.png" alt="The tree">
+        </div>
+ 
+        <button id="hangButton">leave me a gift!</button>
+        <button id="cancelButton" class="outline" hidden>cancel</button>
+        <p id="hint" hidden>tap the tree where you want your gift for me!</p>
+ 
+        <dialog id="writeBox">
+            <form id="form">
+                <h2>gimme gift >:]</h2>
+ 
+                <p>pick a gift:</p>
+                <div id="picker">
+                    <label><input type="radio" name="gift" value="gift1.png" checked><img src="giftdad.png" alt="Gift 1"></label>
+                    <label><input type="radio" name="gift" value="gift2.png"><img src="giftmum.png" alt="Gift 2"></label>
+                </div>
+ 
+                <label for="nameInput">Your Name:</label>
+                <input id="nameInput" type="text" maxlength="30" required>
+ 
+                <label for="messageInput">Your Message:</label>
+                <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
+ 
+                <p class="note">everyone who visits this page can read your message :] kk</p>
+ 
+                <button type="submit">hang the gift on tree :D</button>
+                <button type="button" id="formCancel" class="outline">cancel :</button>
+            </form>
+        </dialog>
+ 
+        <dialog id="readBox">
+            <img id="readGift" alt="" width="80">
+            <p id="readMessage"></p>
+            <p id="readName" class="note"></p>
+            <button id="closeButton" class="outline">close</button>
+        </dialog>
+ 
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+        <script src="script.js"></script>
+    </body>
 </html>
