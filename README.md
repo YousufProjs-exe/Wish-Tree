@@ -1,6 +1,6 @@
 # Wish Tree
 
-![real](Screenshot_2026-12-21_233218.png)
+![real]([Screenshot_2026-12-21_233218.png](https://github.com/YousufProjs-exe/Wish-Tree/blob/main/Screenshot%202026-12-21%20233218.png))
 
 ![Wish Tree](tree.png)
 ![gifts](giftmum.png)
